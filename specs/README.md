@@ -33,7 +33,7 @@ Open a pull request that moves the draft to `specs/`, or that edits the enshrine
 3. Two accounts other than the author's have voted for it.
 4. No objection is open, and the check passes.
 
-If it changes after a vote, that vote no longer counts and the account votes again. Each change adds 1 to the version. New work follows the newest version. A released mod follows it when it can, and until then lists the difference under "Exceptions to specs" in its registry file.
+If it changes after a vote, that vote no longer counts and the account votes again. Each change adds 1 to the version. New work follows the newest version. A released mod follows it when it can.
 
 ### Votes
 

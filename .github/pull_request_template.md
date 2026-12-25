@@ -1,6 +1,6 @@
 **What this changes:**
 
-For a registration or claim, delete the rest.
+For a registration, delete the rest.
 
 **Collision it prevents (link the issue):**
 

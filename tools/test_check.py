@@ -7,22 +7,11 @@ import check
 MOD = """# {name}
 
 - Contact: {name}-dev
-- Plugin IDs: `{plugin}`
-- Harmony IDs: `{plugin}`, `{plugin}.shield`
-- Asset folder: `{name}`
+- Plugin IDs: `{plugin}`, `{plugin}.shield`
 
-## Names and IDs
+## What it adds
 
-| ID or name | Kind | Note |
-|---|---|---|
-| `{unit}` | unit | |
-
-## Patched game methods
-
-| Method | Patch | Skips the method? | Purpose |
-|---|---|---|---|
-| `Unit.Spawn` | postfix | no | |
-| `Unit.Move` | prefix | {skips} | |
+- Units: Walker
 """
 
 SPEC = """# Add a unit
@@ -48,22 +37,16 @@ class Check(unittest.TestCase):
             return check.registry(Path(d))
 
     def test_separate_mods_pass(self):
-        self.assertEqual(self.registry(
-            dict(name="a", plugin="aa", unit="unit_a", skips="no"),
-            dict(name="b", plugin="bb", unit="unit_b", skips="own units only")), ([], []))
+        self.assertEqual(self.registry(dict(name="a", plugin="aa"), dict(name="b", plugin="bb")), [])
 
-    def test_same_names_fail_and_double_skip_warns(self):
-        errors, warnings = self.registry(
-            dict(name="a", plugin="aa", unit="unit_x", skips="own units only"),
-            dict(name="b", plugin="aa", unit="Unit_X", skips="yes"))
-        self.assertEqual(errors, ["Plugin ID aa is claimed by a.md, b.md", "Harmony ID aa is claimed by a.md, b.md",
-                                  "Harmony ID aa.shield is claimed by a.md, b.md", "ID unit_x is claimed by a.md, b.md"])
-        self.assertEqual(warnings, ["a.md, b.md all can skip Unit.Move"])
+    def test_same_plugin_id_fails(self):
+        self.assertEqual(self.registry(dict(name="a", plugin="aa"), dict(name="b", plugin="AA")),
+                         ["plugin ID aa is in a.md, b.md", "plugin ID aa.shield is in a.md, b.md"])
 
     def test_empty_template_fails(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "a.md").write_text((check.ROOT / "registry/TEMPLATE.md").read_text(encoding="utf-8"), encoding="utf-8")
-            self.assertEqual(len(check.registry(Path(d))[0]), 2)
+            self.assertEqual(len(check.registry(Path(d))), 2)
 
     def test_one_spec_per_activity(self):
         with tempfile.TemporaryDirectory() as d:

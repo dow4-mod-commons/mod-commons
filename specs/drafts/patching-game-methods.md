@@ -12,7 +12,6 @@
 5. Make each change once. Check first that it is not already there.
 6. Raise a shared limit only if it is lower than you need. Never lower it.
 7. If your mod changes how a match plays, add its version to the game's online checksum. Combine it with the value that is there. Players with different mods then cannot join each other and lose sync.
-8. List every patched method and changed base-game value in your registry file.
 
 ## Check
 
