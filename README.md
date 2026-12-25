@@ -15,13 +15,13 @@ Please pass this link on directly to modders who need it. Do not post it in publ
    Claude Code:
 
    ```
-   git clone <this repo's link> "$HOME/.claude/skills/mod-commons"
+   git clone https://github.com/dow4-mod-commons/mod-commons.git "$HOME/.claude/skills/mod-commons"
    ```
 
    Codex:
 
    ```
-   git clone <this repo's link> "$HOME/.agents/skills/mod-commons"
+   git clone https://github.com/dow4-mod-commons/mod-commons.git "$HOME/.agents/skills/mod-commons"
    ```
 
 4. In your mod's project, tell your agent: "Register my mod with the mod commons."
