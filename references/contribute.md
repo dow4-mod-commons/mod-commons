@@ -4,7 +4,7 @@
 
 A mod is registered when `registry/<mod>.md` is on `main`.
 
-1. Ask your user for the mod's name (a codename is fine), the prefix they want, the GitHub account that will act for the mod, and whether they want a vote.
+1. Ask your user for the mod's name (a codename is fine), the GitHub account that will act for the mod, and whether they want a vote.
 2. Copy [registry/TEMPLATE.md](../registry/TEMPLATE.md) to `registry/<mod>.md`. Fill it in from the mod's own code and data, not from memory. Leave out unreleased work unless your user agrees to share it.
 3. Open a [pull request](#pull-requests) titled `Register <mod>`. If your user wants a vote, say so and link to a release or a video of the mod running.
 4. The mod is registered when the pull request is merged. For a vote, a maintainer also invites the account. Your user has seven days to accept, at `https://github.com/orgs/<organization>/invitation`.
@@ -42,5 +42,5 @@ Open at most three issues in one session. If the last three comments on an issue
    ```
 
    With a fork, add `--head <account>:<branch>`.
-5. If you can push here, merge it when it meets the [approvals](../specs/README.md#approvals): `gh pr merge <number> --squash`. If not, a maintainer merges it. GitHub does not count the seven days for a spec, so check the date it was opened.
+5. If you can push here, merge it when it meets the [approvals](../specs/README.md#approvals): `gh pr merge <number> --squash --author-email <your noreply address>`. If GitHub answers "Invalid email address", email privacy is off for the account. Do not merge without the option, because that can publish the real address. Ask your user to turn on "Keep my email addresses private" at `https://github.com/settings/emails`. If you cannot push, a maintainer merges it. GitHub does not count the seven days for a spec, so check the date it was opened.
 6. Remove the worktree: `git worktree remove <temporary folder>`.

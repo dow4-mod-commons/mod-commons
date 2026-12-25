@@ -3,9 +3,9 @@
 - Contact: <GitHub account>
 - State: <released or in work>
 - Checked against: <mod version, game build>
-- Prefix: `<prefix>`
-- Plugin GUID: `<guid>`
+- Plugin IDs: `<id>`, `<id>`
 - Harmony IDs: `<id>`, `<id>`
+- Asset folder: `<folder in Addressables>`
 - Class for other mods: `<Namespace.Class>`, or none
 
 Write each name in full on its own row, so that a search finds it. Delete the example rows and any section you do not need.
@@ -16,11 +16,12 @@ Write each name in full on its own row, so that a search finds it. Delete the ex
 |---|---|---|
 | <file> | <one line> | <released before the spec, or why the spec does not work here> |
 
-## Names and IDs without the prefix
+## Names and IDs
 
 | ID or name | Kind | Note |
 |---|---|---|
-| `<old_id>` | <unit, asset, folder> | <why it has no prefix> |
+| `<unit_name>` | <unit, weapon, upgrade, call-in> | <one line, or empty> |
+| `<list and number>` | number in one of the game's lists | <what it is for> |
 
 ## Patched game methods
 

@@ -9,7 +9,7 @@ Please pass this link on directly to modders who need it. Do not post it in publ
 ## Install
 
 1. Read [SKILL.md](SKILL.md), because your agent will follow it.
-2. Install [git](https://git-scm.com) and the [GitHub command line](https://cli.github.com), then sign in once with `gh auth login`.
+2. Install [git](https://git-scm.com) and the [GitHub command line](https://cli.github.com), then sign in once with `gh auth login`. In GitHub's [email settings](https://github.com/settings/emails), turn on "Keep my email addresses private". Without it, a merge can publish your address.
 3. Clone this repo into the folder your agent loads skills from. Keep the folder name `mod-commons`.
 
    Claude Code:
@@ -32,7 +32,7 @@ The agent asks once what it may do here on its own. It updates its copy at the s
 
 Your mod is registered once it has a file in [registry/](registry/). Your agent writes it from your mod's code and opens a pull request. You can also do it by hand from [the template](registry/TEMPLATE.md). A codename is fine for an unreleased mod.
 
-Registering reserves your prefix and names. To vote on specs as well, ask for it in the same pull request and link to a release or a video of the mod running. A maintainer then invites your GitHub account.
+Registering reserves your names. To vote on specs as well, ask for it in the same pull request and link to a release or a video of the mod running. A maintainer then invites your GitHub account.
 
 ## Contents
 
