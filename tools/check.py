@@ -1,4 +1,4 @@
-"""Check the commons for name clashes between mods, gaps in specs, and private details.
+"""Check the commons for mods with the same plugin ID, gaps in specs, and private details.
 
 python tools/check.py                         check the whole repo
 python tools/check.py post.md                 check only this text for private details, before you post it
@@ -43,40 +43,31 @@ def section(text, heading):
     return found.group(1) if found else ""
 
 
-def rows(text, heading):
-    for line in section(text, heading).splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if ticked(cells[0]):
-            yield ticked(cells[0])[0], cells
+def listed(folder):
+    return set(re.findall(r"`([\w-]+)\.md`", (folder / "README.md").read_text(encoding="utf-8")))
 
 
-def registry(folder):
-    errors, warnings = [], []
-    owned, skipped, values = defaultdict(set), defaultdict(set), defaultdict(set)
+def registry(folder, activities):
+    errors, owned = [], defaultdict(set)
     for path in sorted(folder.glob("*.md")):
         if path.name == "TEMPLATE.md":
             continue
         text = path.read_text(encoding="utf-8")
-        fields = {k: ticked(v) for k, v in re.findall(r"^- ([^:\n]+):(.*)$", text, re.M)}
         if not re.search(r"^- Contact: [\w-]+$", text, re.M):
             errors.append(f"{path.name}: needs a GitHub account in 'Contact'")
-        names = [(kind.removesuffix("s"), n) for kind in ("Plugin IDs", "Harmony IDs", "Asset folder") for n in fields.get(kind, [])]
-        names += [("ID", n) for n, _ in rows(text, "Names and IDs")]
-        if not names:
-            errors.append(f"{path.name}: lists no ID, plugin ID or asset folder in backticks")
-        for kind, name in names:
-            owned[kind, name.lower()].add(path.name)
-        for name, cells in rows(text, "Patched game methods"):
-            if len(cells) < 3 or cells[2].lower() != "no":
-                skipped[name].add(path.name)
-        for name, _ in rows(text, "Changed game values and files"):
-            values[name].add(path.name)
-    for (kind, name), files in owned.items():
-        if len(files) > 1:
-            errors.append(f"{kind} {name} is claimed by {', '.join(sorted(files))}")
-    for what, found in (("can skip", skipped), ("change", values)):
-        warnings += [f"{', '.join(sorted(f))} all {what} {name}" for name, f in found.items() if len(f) > 1]
-    return errors, warnings
+        ids = ticked("".join(re.findall(r"^- Plugin IDs:(.*)$", text, re.M)))
+        if not ids:
+            errors.append(f"{path.name}: needs a plugin ID in backticks")
+        for name in ids:
+            owned[name.lower()].add(path.name)
+        items = re.findall(r"^- (.*)$", section(text, "What it adds"), re.M)
+        if not items:
+            errors.append(f"{path.name}: lists nothing under 'What it adds'")
+        for item in items:
+            spec = re.match(r"`([\w-]+)`: \S", item)
+            if not spec or spec[1] not in activities:
+                errors.append(f"{path.name}: '{item}' must start with a spec from specs/README.md, such as `add-unit`:")
+    return errors + [f"plugin ID {name} is in {', '.join(sorted(files))}" for name, files in owned.items() if len(files) > 1]
 
 
 def gaps(text):
@@ -102,10 +93,9 @@ def is_spec(path):
 
 
 def specs(folder):
-    listed = set(re.findall(r"`([\w-]+\.md)`", (folder / "README.md").read_text(encoding="utf-8")))
     enshrined = {p.name: p for p in folder.glob("*.md") if p.name not in ("README.md", "TEMPLATE.md")}
     drafts = {p.name for p in (folder / "drafts").glob("*.md")}
-    errors = [f"{n}: not in the list in specs/README.md" for n in sorted((drafts | set(enshrined)) - listed)]
+    errors = [f"{n}: not in the list in specs/README.md" for n in sorted((drafts | set(enshrined)) - {f"{a}.md" for a in listed(folder)})]
     errors += [f"{n}: already enshrined, so change specs/{n} instead of adding a draft" for n in sorted(drafts & set(enshrined))]
     return errors + [f"{n}: {g}" for n, p in sorted(enshrined.items()) for g in gaps(p.read_text(encoding="utf-8"))]
 
@@ -154,8 +144,7 @@ def main(args):
         warnings += [f"{p.name}: {g}" for p in files if is_spec(p) for g in gaps(p.read_text(encoding="utf-8"))]
     else:
         files = [p for p in ROOT.rglob("*") if p.is_file() and not {".git", "__pycache__"} & set(p.parts)]
-        clashes, warnings = registry(ROOT / "registry")
-        errors += clashes + specs(ROOT / "specs")
+        errors += registry(ROOT / "registry", listed(ROOT / "specs")) + specs(ROOT / "specs")
     for path in files:
         errors += leaks(path.read_text(encoding="utf-8", errors="replace"), path.name)
     for w in warnings:

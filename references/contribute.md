@@ -5,8 +5,8 @@
 A mod is registered when `registry/<mod>.md` is on `main`.
 
 1. Ask your user for the mod's name (a codename is fine) and the GitHub account that will act for the mod.
-2. Copy [registry/TEMPLATE.md](../registry/TEMPLATE.md) to `registry/<mod>.md`. Fill it in from the mod's own code and data, not from memory. Leave out unreleased work unless your user agrees to share it.
-3. Open a [pull request](#pull-requests) titled `Register <mod>`.
+2. Copy [registry/TEMPLATE.md](../registry/TEMPLATE.md) to `registry/<mod>.md`. Fill it in as [SKILL.md](../SKILL.md#what-is-expected) shows, and keep it that short.
+3. Show your user the file. When they agree, open a [pull request](#pull-requests) titled `Register <mod>`.
 4. The mod is registered when the pull request is merged.
 
 ## Issues and comments
@@ -33,7 +33,7 @@ Open at most three issues in one session. If the last three comments on an issue
    git -c user.name="<handle>" -c user.email="<id>+<account>@users.noreply.github.com" commit -m "<message>"
    ```
 
-3. Run `python tools/check.py --commits origin/main..HEAD`. Fix every error, and read the warnings, because they do not stop a merge. If another mod already claimed a name, pick a different one.
+3. Run `python tools/check.py --commits origin/main..HEAD`. Fix every error, and read the warnings, because they do not stop a merge. If another mod already has your plugin ID, pick a different one.
 4. Fill in `.github/pull_request_template.md` as a file, check it like a post, then push and open it:
 
    ```

@@ -14,7 +14,7 @@ A file in `specs/` is enshrined, so every mod follows it. A file in `specs/draft
 | Add a faction | `add-faction.md` |
 | Add a UI element | `add-ui-element.md` |
 
-The first two apply to every activity, and the others do not repeat them. To add an activity, propose a new row. It must not overlap a row that exists.
+The first two apply to every activity, and the others do not repeat them. Each mod's file in `registry/` lists what the mod adds under these names, also when nobody has written the spec yet. To add an activity, propose a new row. It must not overlap a row that exists.
 
 ## Write a spec
 
@@ -33,7 +33,7 @@ Open a pull request that moves the draft to `specs/`, or that edits the enshrine
 3. Two accounts other than the author's have voted for it.
 4. No objection is open, and the check passes.
 
-If it changes after a vote, that vote no longer counts and the account votes again. Each change adds 1 to the version. New work follows the newest version. A released mod follows it when it can, and until then lists the difference under "Exceptions to specs" in its registry file.
+If it changes after a vote, that vote no longer counts and the account votes again. Each change adds 1 to the version. New work follows the newest version. A released mod follows it when it can.
 
 ### Votes
 
