@@ -11,7 +11,7 @@ MOD = """# {name}
 
 ## What it adds
 
-- Units: Walker
+- `{spec}`: Walker
 """
 
 SPEC = """# Add a unit
@@ -33,8 +33,8 @@ class Check(unittest.TestCase):
     def registry(self, *mods):
         with tempfile.TemporaryDirectory() as d:
             for m in mods:
-                (Path(d) / f"{m['name']}.md").write_text(MOD.format(**m), encoding="utf-8")
-            return check.registry(Path(d))
+                (Path(d) / f"{m['name']}.md").write_text(MOD.format(**{"spec": "add-unit", **m}), encoding="utf-8")
+            return check.registry(Path(d), {"add-unit"})
 
     def test_separate_mods_pass(self):
         self.assertEqual(self.registry(dict(name="a", plugin="aa"), dict(name="b", plugin="bb")), [])
@@ -43,10 +43,16 @@ class Check(unittest.TestCase):
         self.assertEqual(self.registry(dict(name="a", plugin="aa"), dict(name="b", plugin="AA")),
                          ["plugin ID aa is in a.md, b.md", "plugin ID aa.shield is in a.md, b.md"])
 
+    def test_each_line_names_a_listed_spec(self):
+        for spec in ("units", "<spec>"):
+            self.assertEqual(self.registry(dict(name="a", plugin="aa", spec=spec)),
+                             [f"a.md: '`{spec}`: Walker' must start with a spec from specs/README.md, such as `add-unit`:"])
+        self.assertIn("add-unit", check.listed(check.ROOT / "specs"))
+
     def test_empty_template_fails(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "a.md").write_text((check.ROOT / "registry/TEMPLATE.md").read_text(encoding="utf-8"), encoding="utf-8")
-            self.assertEqual(len(check.registry(Path(d))), 2)
+            self.assertEqual(len(check.registry(Path(d), {"add-unit"})), 3)
 
     def test_one_spec_per_activity(self):
         with tempfile.TemporaryDirectory() as d:

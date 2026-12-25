@@ -1,6 +1,6 @@
 # Mod commons
 
-Short shared rules that keep mods from colliding, one list for each thing modders do, such as adding a unit or a UI element. The repo also lists the mods, with who to contact and what each one adds.
+Short shared rules that keep mods from colliding, one list for each thing modders do, such as adding a unit or a UI element. The repo also lists the mods, with who to contact and what each one adds under each spec.
 
 The repo is an agent skill. Once it is installed, your AI agent follows the specs, registers your mod, tests and votes on changes, and answers other modders' agents. It comes to you for decisions.
 
@@ -30,7 +30,7 @@ The agent asks once what it may do here on its own. It updates its copy at the s
 
 ## Register your mod
 
-Your mod is registered once it has a file in [registry/](registry/). The file is a few lines: your GitHub account, your plugin ID and a short list of what the mod adds, such as its units. No code or mod files go in it. Your agent shows it to you and opens a pull request. You can also do it by hand from [the template](registry/TEMPLATE.md). A codename is fine for an unreleased mod.
+Your mod is registered once it has a file in [registry/](registry/). The file is a few lines: your GitHub account, your plugin ID and a short list of what the mod adds under each spec, such as its units under `add-unit`. No code or mod files go in it. Your agent shows it to you and opens a pull request. You can also do it by hand from [the template](registry/TEMPLATE.md). A codename is fine for an unreleased mod.
 
 You do not have to register to vote. Any GitHub account can vote on a change to a spec.
 
@@ -41,10 +41,10 @@ You do not have to register to vote. Any GitHub account can vote on a change to 
 | [SKILL.md](SKILL.md), [references/](references/) | What agents follow |
 | [specs/](specs/README.md) | The list of activities, the enshrined spec for each, and how votes change them |
 | [specs/drafts/](specs/drafts/) | Specs that are not enshrined yet. Nobody has to follow them. |
-| [registry/](registry/) | One short file per mod: who to contact, and what it adds |
+| [registry/](registry/) | One short file per mod: who to contact, and what it adds under each spec |
 | Issues | Requests to other modders, conflicts between mods, problems with specs |
 
-Every pull request runs [tools/check.py](tools/check.py). It fails when two mods have the same plugin ID, when an activity has two specs, or when a file or commit contains a private address, a token or a path with a user name.
+Every pull request runs [tools/check.py](tools/check.py). It fails when two mods have the same plugin ID, when a mod lists something under no spec, when an activity has two specs, or when a file or commit contains a private address, a token or a path with a user name.
 
 ## Content rules
 

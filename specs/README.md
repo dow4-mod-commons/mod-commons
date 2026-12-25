@@ -14,7 +14,7 @@ A file in `specs/` is enshrined, so every mod follows it. A file in `specs/draft
 | Add a faction | `add-faction.md` |
 | Add a UI element | `add-ui-element.md` |
 
-The first two apply to every activity, and the others do not repeat them. To add an activity, propose a new row. It must not overlap a row that exists.
+The first two apply to every activity, and the others do not repeat them. Each mod's file in `registry/` lists what the mod adds under these names, also when nobody has written the spec yet. To add an activity, propose a new row. It must not overlap a row that exists.
 
 ## Write a spec
 

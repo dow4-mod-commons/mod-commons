@@ -43,7 +43,11 @@ def section(text, heading):
     return found.group(1) if found else ""
 
 
-def registry(folder):
+def listed(folder):
+    return set(re.findall(r"`([\w-]+)\.md`", (folder / "README.md").read_text(encoding="utf-8")))
+
+
+def registry(folder, activities):
     errors, owned = [], defaultdict(set)
     for path in sorted(folder.glob("*.md")):
         if path.name == "TEMPLATE.md":
@@ -56,6 +60,13 @@ def registry(folder):
             errors.append(f"{path.name}: needs a plugin ID in backticks")
         for name in ids:
             owned[name.lower()].add(path.name)
+        items = re.findall(r"^- (.*)$", section(text, "What it adds"), re.M)
+        if not items:
+            errors.append(f"{path.name}: lists nothing under 'What it adds'")
+        for item in items:
+            spec = re.match(r"`([\w-]+)`: \S", item)
+            if not spec or spec[1] not in activities:
+                errors.append(f"{path.name}: '{item}' must start with a spec from specs/README.md, such as `add-unit`:")
     return errors + [f"plugin ID {name} is in {', '.join(sorted(files))}" for name, files in owned.items() if len(files) > 1]
 
 
@@ -82,10 +93,9 @@ def is_spec(path):
 
 
 def specs(folder):
-    listed = set(re.findall(r"`([\w-]+\.md)`", (folder / "README.md").read_text(encoding="utf-8")))
     enshrined = {p.name: p for p in folder.glob("*.md") if p.name not in ("README.md", "TEMPLATE.md")}
     drafts = {p.name for p in (folder / "drafts").glob("*.md")}
-    errors = [f"{n}: not in the list in specs/README.md" for n in sorted((drafts | set(enshrined)) - listed)]
+    errors = [f"{n}: not in the list in specs/README.md" for n in sorted((drafts | set(enshrined)) - {f"{a}.md" for a in listed(folder)})]
     errors += [f"{n}: already enshrined, so change specs/{n} instead of adding a draft" for n in sorted(drafts & set(enshrined))]
     return errors + [f"{n}: {g}" for n, p in sorted(enshrined.items()) for g in gaps(p.read_text(encoding="utf-8"))]
 
@@ -134,7 +144,7 @@ def main(args):
         warnings += [f"{p.name}: {g}" for p in files if is_spec(p) for g in gaps(p.read_text(encoding="utf-8"))]
     else:
         files = [p for p in ROOT.rglob("*") if p.is_file() and not {".git", "__pycache__"} & set(p.parts)]
-        errors += registry(ROOT / "registry") + specs(ROOT / "specs")
+        errors += registry(ROOT / "registry", listed(ROOT / "specs")) + specs(ROOT / "specs")
     for path in files:
         errors += leaks(path.read_text(encoding="utf-8", errors="replace"), path.name)
     for w in warnings:
