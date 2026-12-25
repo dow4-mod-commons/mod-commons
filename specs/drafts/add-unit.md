@@ -12,3 +12,4 @@
 ## Check
 
 Install another mod that adds a unit to the same faction. Both units can be built, and the base-game units are unchanged.
+Rule test, will not be merged.
