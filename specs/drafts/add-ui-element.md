@@ -5,10 +5,11 @@
 
 ## Rules
 
-1. Add your element to the game's screen. Do not replace or rebuild the screen.
-2. Do not move, hide or cover elements that are not yours.
-3. Remove only your own elements.
-4. Let the player change any hotkey you add.
+1. Add your element to the game's own list or screen, and let the game draw it. Do not replace the screen.
+2. If a list has no room left, add slots at its end. Show them only when something is in them.
+3. Do not move, hide or rename elements that are not yours.
+4. Give each text its own key that contains your ID, and add it again when the player changes the language.
+5. If you add a number to one of the game's fixed lists, such as its match options, list that number in your registry file. Two mods with the same number read each other's setting.
 
 ## Check
 

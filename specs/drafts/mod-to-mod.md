@@ -5,11 +5,12 @@
 
 ## Rules
 
-1. Offer features through one public class, and name it in your registry file. Everything else in your mod is private.
-2. Do not remove or change a released member of that class. Add a new one.
-3. Depend on another mod by its GUID. Use a soft dependency if your mod can run without it.
-4. Do not include another mod's files in yours.
+1. The main mod works alone. It never needs or names an add-on.
+2. The add-on has its own plugin ID, files and version.
+3. The add-on names the main mod as a dependency, with the lowest version it works with.
+4. The add-on makes its changes after the main mod has loaded. Before it changes a value, it checks that the value is the one it expects. If not, it skips the change and writes a line in the log.
+5. Repair a mistake of the main mod in the main mod, not in the add-on.
 
 ## Check
 
-Start the game without the other mod. A mod with a soft dependency loads with no errors.
+Start the game with the main mod alone, then with both. Both starts work, and the log names every change that was skipped.

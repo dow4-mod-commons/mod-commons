@@ -5,14 +5,15 @@
 
 ## Rules
 
-1. Use your plugin's GUID as your Harmony ID, so that other mods can order their patches around yours.
-2. Use a postfix when it can do the job. A prefix that returns `false` skips the game's method for every mod.
-3. Change only your own mod's objects, and let the game handle all others.
-4. Catch your own errors inside the patch, so that they do not stop the game or another mod.
-5. Set a value instead of multiplying the current one, because your patch can run twice on the same object.
-6. Raise a shared limit only if yours is higher. Never lower it.
-7. List every patched method and changed base-game value in your registry file.
+1. Change the game while it runs. Never replace or edit a base-game file.
+2. Skip the game's method only when one of your own objects is involved. In all other cases, and when your patch fails, let it run.
+3. Catch errors in every patch, and install each patch on its own, so that one failure does not stop the others.
+4. Do not patch a very short method, such as one that only returns a number. The game shares one copy of identical code, so your patch can change methods that have nothing to do with it.
+5. Make each change once. Check first that it is not already there.
+6. Raise a shared limit only if it is lower than you need. Never lower it.
+7. If your mod changes how a match plays, add its version to the game's online checksum. Combine it with the value that is there. Players with different mods then cannot join each other and lose sync.
+8. List every patched method and changed base-game value in your registry file.
 
 ## Check
 
-Install another mod that patches the same method. Both mods work, and base-game objects behave as before.
+Install another mod that patches the same method. Both mods work, and base-game units behave as before.
