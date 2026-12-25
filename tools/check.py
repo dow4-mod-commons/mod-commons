@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAX_SPEC_LINES = 30
 VOTES, DAYS = 2, 7
+FOUNDING = "10"  # the pull request that enshrined the first five specs: a maintainer approved it, without votes
 ENSHRINED = re.compile(r"specs/(?!README\.md|TEMPLATE\.md)[^/]+\.md")
 LEAKS = {
     "path with a user name": re.compile(r"(?i)(?:\b[a-z]:[\\/]+users|/home|(?<![\w.])/users)[\\/]+(?!<)[\w.-]+"),
@@ -53,8 +54,8 @@ def registry(folder, activities):
         if path.name == "TEMPLATE.md":
             continue
         text = path.read_text(encoding="utf-8")
-        if not re.search(r"^- Contact: [\w-]+$", text, re.M):
-            errors.append(f"{path.name}: needs a GitHub account in 'Contact'")
+        if not re.search(r"^- Contact: [\w.-]+$", text, re.M):
+            errors.append(f"{path.name}: needs one name in 'Contact'")
         ids = ticked("".join(re.findall(r"^- Plugin IDs:(.*)$", text, re.M)))
         if not ids:
             errors.append(f"{path.name}: needs a plugin ID in backticks")
@@ -120,6 +121,9 @@ def tally(reviews, author, head, days):
 
 
 def votes(number):
+    if number == FOUNDING:
+        return []
+
     def get(path, fields):
         out = subprocess.run(["gh", "api", "--paginate", f"repos/{{owner}}/{{repo}}/pulls/{number}{path}", "--jq", fields + "|@json"],
                              cwd=ROOT, stdout=subprocess.PIPE, encoding="utf-8", check=True).stdout

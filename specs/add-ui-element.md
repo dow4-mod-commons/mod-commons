@@ -1,7 +1,7 @@
 # Add a UI element
 
-- Version: draft
-- Tested on: not tested
+- Version: 1
+- Tested on: game build 7153, with God Machines 0.1.96 alone
 
 ## Rules
 

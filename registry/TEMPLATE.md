@@ -1,6 +1,6 @@
 # <Mod name or codename>
 
-- Contact: <GitHub account>
+- Contact: <a name other modders can reach you by>
 - Plugin IDs: `<id>`
 
 ## What it adds
