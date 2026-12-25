@@ -5,9 +5,10 @@
 
 ## Rules
 
-1. Add a new unit. Do not turn a base-game unit into yours.
-2. Add it to the end of a build menu or unit list. Do not replace the list, or move or remove other entries.
-3. Give it its own copy of any weapon, ability or upgrade that you change. Other units may share the original.
+1. Add a new unit with its own IDs. Do not turn a base-game unit into yours.
+2. Give it its own weapons, projectiles and upgrades. Base-game units share theirs, so a change to one changes them all.
+3. Add its build option or call-in after the ones that are there. Do not replace the list, or move or remove other entries.
+4. Add it to a base-game building while the game runs, and only if it is not in that building's list yet.
 
 ## Check
 

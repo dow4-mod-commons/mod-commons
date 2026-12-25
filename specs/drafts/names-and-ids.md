@@ -5,12 +5,12 @@
 
 ## Rules
 
-1. Claim one short prefix in the registry. The first claim keeps it.
-2. Start every new name that the game loads with your prefix, such as `mymod_unit_scout`. This covers IDs, assets, bundles and settings keys.
-3. Never use a base-game ID for new content.
-4. Do not rename anything after release, because other mods can refer to it.
-5. List names that do not have your prefix in your registry file.
+1. Name things as the game does: the kind, then your own name, such as `unit_ironclad`, `wpn_ironclad_arm` or `upg_ironclad_shield`.
+2. Never use an ID that the base game or another mod has. The game keeps the first item with an ID and refuses the second.
+3. List every new ID in your registry file. The first claim keeps it.
+4. Choose one short plugin ID. Start your other plugin IDs and your Harmony IDs with it, such as `mymod` and `mymod.shield`.
+5. Put your assets in one folder of your own, `Addressables/<your mod>`, and give the folder, catalog and bundles your mod's name. The game refuses the bundles of a second pack with the same name.
 
 ## Check
 
-`python tools/check.py` prints `ok`, and every new name starts with your prefix or is in your registry file.
+`python tools/check.py` prints `ok`. With another mod installed, the game log has no line that says an ID "already existed".
