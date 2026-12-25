@@ -4,17 +4,22 @@ python tools/check.py                         check the whole repo
 python tools/check.py post.md                 check only this text for private details, before you post it
 python tools/check.py specs/drafts/add-x.md   also list what this spec still needs before it can be enshrined
 python tools/check.py --commits A..B          also check the names on these commits
+python tools/check.py --votes N               also count the votes, if pull request N changes an enshrined spec
 
 Exit code 1 means an error. A warning does not fail the check.
 """
+import json
 import re
 import subprocess
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_SPEC_LINES = 30
+VOTES, DAYS = 2, 7
+ENSHRINED = re.compile(r"specs/(?!README\.md|TEMPLATE\.md)[^/]+\.md")
 LEAKS = {
     "path with a user name": re.compile(r"(?i)(?:\b[a-z]:[\\/]+users|/home|(?<![\w.])/users)[\\/]+(?!<)[\w.-]+"),
     "email address": re.compile(r"[\w.+-]+@(?!users\.noreply\.github\.com|(?:[\w-]+\.)?example\.)[\w-]+\.[a-zA-Z]{2,}"),
@@ -111,10 +116,38 @@ def commits(span):
             if len(mails) != 2 or not all(SAFE_EMAIL.search(m) for m in mails)]
 
 
+def tally(reviews, author, head, days):
+    """Reviews are (account, state, commit), oldest first. An account's last one counts, and a comment is no vote."""
+    last = {who: (state, commit) for who, state, commit in reviews if state != "COMMENTED" and who != author}
+    against = sorted(who for who, (state, _) in last.items() if state == "CHANGES_REQUESTED")
+    votes = sum(v == ("APPROVED", head) for v in last.values())
+    errors = [f"{who} has an open objection" for who in against]
+    if votes < VOTES:
+        errors.append(f"{votes} of {VOTES} votes for the newest commit")
+    if days < DAYS:
+        errors.append(f"open for {days} of {DAYS} days")
+    return errors
+
+
+def votes(number):
+    def get(path, fields):
+        out = subprocess.run(["gh", "api", "--paginate", f"repos/{{owner}}/{{repo}}/pulls/{number}{path}", "--jq", fields + "|@json"],
+                             cwd=ROOT, stdout=subprocess.PIPE, encoding="utf-8", check=True).stdout
+        return [json.loads(line) for line in out.splitlines()]
+    if not any(ENSHRINED.fullmatch(name or "") for names in get("/files", ".[]|[.filename,.previous_filename]") for name in names):
+        return []
+    [[author, head, opened]] = get("", "[.user.login,.head.sha,.created_at]")
+    days = (datetime.now(timezone.utc) - datetime.fromisoformat(opened.replace("Z", "+00:00"))).days
+    return tally(get("/reviews", ".[]|[.user.login,.state,.commit_id]"), author, head, days)
+
+
 def main(args):
     errors, warnings = [], []
     if args[:1] == ["--commits"]:
         errors += commits(args[1])
+        args = args[2:]
+    if args[:1] == ["--votes"]:
+        errors += votes(args[1])
         args = args[2:]
     if args:
         files = [Path(a).resolve() for a in args]

@@ -1,6 +1,6 @@
 **What this changes:**
 
-For a registration or claim, delete the rest. To ask for a vote, say so here and link to a release or a video of the mod running.
+For a registration or claim, delete the rest.
 
 **Collision it prevents (link the issue):**
 

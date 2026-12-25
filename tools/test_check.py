@@ -89,6 +89,23 @@ class Check(unittest.TestCase):
             self.assertIn(old, SPEC)
             self.assertEqual(check.gaps(SPEC.replace(old, new)), [gap])
 
+    def test_votes(self):
+        def tally(*reviews, days=7):
+            return check.tally(reviews, "author", "new", days)
+        a, b = ("a", "APPROVED", "new"), ("b", "APPROVED", "new")
+        self.assertEqual(tally(a, b), [])
+        self.assertEqual(tally(a, b, ("b", "COMMENTED", "new")), [])
+        self.assertEqual(tally(a, b, days=6), ["open for 6 of 7 days"])
+        for other in (a, ("author", "APPROVED", "new"), ("b", "APPROVED", "old"), ("b", "DISMISSED", "new")):
+            self.assertEqual(tally(a, other), ["1 of 2 votes for the newest commit"], other)
+        self.assertEqual(tally(a, b, ("c", "CHANGES_REQUESTED", "old")), ["c has an open objection"])
+        self.assertEqual(tally(a, ("b", "CHANGES_REQUESTED", "new"), b), [])
+
+    def test_which_files_need_votes(self):
+        for name, needs in (("specs/add-unit.md", True), ("specs/drafts/add-unit.md", False), ("specs/README.md", False),
+                            ("specs/TEMPLATE.md", False), ("registry/a.md", False)):
+            self.assertEqual(bool(check.ENSHRINED.fullmatch(name)), needs, name)
+
     def test_leaks(self):
         # Built from parts so that this file passes its own check.
         bad = ["C:" + r"\Users\sam\log.txt", "c:/us" + "ers/sam", "/ho" + "me/sam/x", "sam" + "@mail.com", "ghp" + "_" + "a" * 36]
