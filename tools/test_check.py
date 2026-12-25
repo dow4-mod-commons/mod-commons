@@ -1,0 +1,103 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import check
+
+MOD = """# {name}
+
+- Contact: {name}-dev
+- Prefix: `{prefix}`
+- Plugin GUID: `net.example.{name}`
+- Harmony IDs: `net.example.{name}`
+
+## Names and IDs without the prefix
+
+| ID or name | Kind | Note |
+|---|---|---|
+| `{old_id}` | unit | |
+
+## Patched game methods
+
+| Method | Patch | Skips the method? | Purpose |
+|---|---|---|---|
+| `Unit.Spawn` | postfix | no | |
+| `Unit.Move` | prefix | {skips} | |
+"""
+
+SPEC = """# Add a unit
+
+- Version: 1
+- Tested on: build 123
+
+## Rules
+
+1. Add a new unit.
+
+## Check
+
+Both units can be built.
+"""
+
+
+class Check(unittest.TestCase):
+    def registry(self, *mods):
+        with tempfile.TemporaryDirectory() as d:
+            for m in mods:
+                (Path(d) / f"{m['name']}.md").write_text(MOD.format(**m), encoding="utf-8")
+            return check.registry(Path(d))
+
+    def test_separate_mods_pass(self):
+        self.assertEqual(self.registry(
+            dict(name="a", prefix="aa", old_id="unit_a", skips="no"),
+            dict(name="b", prefix="bb", old_id="unit_b", skips="own units only")), ([], []))
+
+    def test_same_names_fail_and_double_skip_warns(self):
+        errors, warnings = self.registry(
+            dict(name="a", prefix="aa", old_id="unit_x", skips="own units only"),
+            dict(name="b", prefix="aa", old_id="Unit_X", skips="yes"))
+        self.assertEqual(errors, ["Prefix aa is claimed by a.md, b.md", "ID unit_x is claimed by a.md, b.md"])
+        self.assertEqual(warnings, ["a.md, b.md all can skip Unit.Move"])
+
+    def test_bad_prefix_fails(self):
+        self.assertEqual(len(self.registry(dict(name="a", prefix="My_Mod", old_id="u", skips="no"))[0]), 1)
+
+    def test_one_spec_per_activity(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            (folder / "drafts").mkdir()
+            (folder / "README.md").write_text("| Add a unit | `add-unit.md` |", encoding="utf-8")
+            (folder / "add-unit.md").write_text(SPEC, encoding="utf-8")
+            self.assertEqual(check.specs(folder), [])
+            (folder / "drafts/add-unit.md").write_text("", encoding="utf-8")
+            (folder / "drafts/new-unit.md").write_text("", encoding="utf-8")
+            self.assertEqual(len(check.specs(folder)), 2)
+
+    def test_gaps_in_a_spec(self):
+        self.assertEqual(check.gaps(SPEC), [])
+        for old, new, gap in (
+            ("Version: 1", "Version: draft", "'Version' must be a number"),
+            ("build 123", "not tested", "'Tested on' must name a game build"),
+            ("## Check", "## Steps", "the sections must be Rules and Check"),
+            ("1. Add", "Add", "no numbered rules"),
+            ("a new unit", "<unit>", "template text in <...> is still there"),
+            ("Both units", "\n" * 30 + "Both units", "longer than 30 lines, so keep only what prevents a collision"),
+        ):
+            self.assertIn(old, SPEC)
+            self.assertEqual(check.gaps(SPEC.replace(old, new)), [gap])
+
+    def test_leaks(self):
+        # Built from parts so that this file passes its own check.
+        bad = ["C:" + r"\Users\sam\log.txt", "c:/us" + "ers/sam", "/ho" + "me/sam/x", "sam" + "@mail.com", "ghp" + "_" + "a" * 36]
+        for text in bad:
+            self.assertEqual(len(check.leaks(text, "post")), 1, text)
+        for text in [r"C:\Users\<name>", "1+me@users.noreply.github.com", "net.example.mymod", "github.com/users/x"]:
+            self.assertEqual(check.leaks(text, "post"), [], text)
+
+    def test_commit_addresses(self):
+        self.assertTrue(check.SAFE_EMAIL.search("1+me@users.noreply.github.com"))
+        self.assertFalse(check.SAFE_EMAIL.search("noreply" + "@github.com.example.net"))
+
+
+if __name__ == "__main__":
+    unittest.main()

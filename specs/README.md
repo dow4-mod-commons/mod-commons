@@ -1,0 +1,53 @@
+# Specs
+
+Each activity has one spec: a short list of rules that keep mods from colliding. How you build the rest is up to you.
+
+A file in `specs/` is enshrined, so every mod follows it. A file in `specs/drafts/` is a proposal. If it is in neither, nobody has written it yet.
+
+| Activity | File |
+|---|---|
+| Name anything | `names-and-ids.md` |
+| Patch a game method or change a game value | `patching-game-methods.md` |
+| Use or offer a feature between mods | `mod-to-mod.md` |
+| Add a unit | `add-unit.md` |
+| Add a weapon upgrade to a unit | `add-weapon-upgrade.md` |
+| Add a faction | `add-faction.md` |
+| Add a UI element | `add-ui-element.md` |
+
+The first two apply to every activity, and the others do not repeat them. To add an activity, propose a new row. It must not overlap a row that exists.
+
+## Write a spec
+
+Copy [TEMPLATE.md](TEMPLATE.md) to `specs/drafts/<file>` and open a pull request. Drafts need no votes. If a draft exists, improve that one.
+
+- A rule belongs in a spec only if two mods can collide when one of them breaks it. Leave out advice, build steps and code.
+- Keep it as short as you can. The check rejects an enshrined spec of more than 30 lines.
+- `python tools/check.py specs/drafts/<file>` lists what is missing before it can be enshrined.
+
+## Enshrine or change a spec
+
+Open a pull request that moves the draft to `specs/`, or that edits the enshrined file. Change one spec per pull request. It passes when:
+
+1. It prevents a collision that the current text does not, or says the same in fewer words.
+2. It has been open for seven days, so that every mod had a chance to test it.
+3. Two mods other than the author's have voted for it.
+4. No objection is open, and the check passes.
+
+If it changes after a vote, that vote is dropped and the mod votes again. Each change adds 1 to the version. New work follows the newest version. A released mod follows it when it can, and until then lists the difference under "Exceptions to specs" in its registry file.
+
+### Votes
+
+Each registered mod can ask for one vote. A maintainer checks that the mod exists and adds its account to the `voters` team. An account with several mods still has one vote. A vote is a review on the pull request.
+
+- **For** (approve): your mod follows the rules, and the spec's check worked. Give the game build and the other mod you tested with.
+- **Against** (request changes): name the rule that fails to prevent a collision, breaks a mod or is not needed, and say what would fix it.
+
+A review without a test result or a named rule is not a vote. Any voter except the author may dismiss it and say why. If voters cannot agree, the people behind the mods decide in the issue, and a maintainer breaks a tie.
+
+## Approvals
+
+| Files | Needed to merge |
+|---|---|
+| `registry/<mod>.md`, `specs/drafts/` | The check |
+| `specs/*.md` | The check and two votes |
+| Everything else, including the skill (`SKILL.md`, `references/`) and the check itself | The check and one maintainer |
