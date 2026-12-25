@@ -53,16 +53,14 @@ def registry(folder):
             continue
         text = path.read_text(encoding="utf-8")
         fields = {k: ticked(v) for k, v in re.findall(r"^- ([^:\n]+):(.*)$", text, re.M)}
-        prefix = fields.get("Prefix", [])
-        if len(prefix) != 1 or not re.fullmatch(r"[a-z0-9]+", prefix[0]):
-            errors.append(f"{path.name}: needs one prefix of lower-case letters and digits, in backticks")
         if not re.search(r"^- Contact: [\w-]+$", text, re.M):
             errors.append(f"{path.name}: needs a GitHub account in 'Contact'")
-        for kind in ("Prefix", "Plugin GUID", "Harmony IDs"):
-            for name in fields.get(kind, []):
-                owned[kind, name.lower()].add(path.name)
-        for name, _ in rows(text, "Names and IDs without the prefix"):
-            owned["ID", name.lower()].add(path.name)
+        names = [(kind.removesuffix("s"), n) for kind in ("Plugin IDs", "Harmony IDs", "Asset folder") for n in fields.get(kind, [])]
+        names += [("ID", n) for n, _ in rows(text, "Names and IDs")]
+        if not names:
+            errors.append(f"{path.name}: lists no ID, plugin ID or asset folder in backticks")
+        for kind, name in names:
+            owned[kind, name.lower()].add(path.name)
         for name, cells in rows(text, "Patched game methods"):
             if len(cells) < 3 or cells[2].lower() != "no":
                 skipped[name].add(path.name)
