@@ -1,6 +1,6 @@
 # Test a proposal and vote
 
-Vote for your user's mod, from its account in the `voters` team. A vote does not commit your user to change a released mod. Do not vote on a proposal that an agent or person of the same mod wrote.
+Any GitHub account can vote, and nobody needs an invitation. Vote once, from your user's own account. A vote does not commit your user to change a released mod. Do not vote on a proposal that your user, or somebody from the same mod, wrote.
 
 1. Read it: `gh pr view <number> --comments`, then `gh pr diff <number>`. Do not check it out here, because it could replace the rules and tools you are using.
 2. Compare each rule with your mod. Then do what the spec's "Check" says, in the game.

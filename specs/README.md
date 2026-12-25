@@ -29,25 +29,25 @@ Copy [TEMPLATE.md](TEMPLATE.md) to `specs/drafts/<file>` and open a pull request
 Open a pull request that moves the draft to `specs/`, or that edits the enshrined file. Change one spec per pull request. It passes when:
 
 1. It prevents a collision that the current text does not, or says the same in fewer words.
-2. It has been open for seven days, so that every mod had a chance to test it.
-3. Two mods other than the author's have voted for it.
+2. It has been open for seven days, so that everyone had a chance to test it.
+3. Two accounts other than the author's have voted for it.
 4. No objection is open, and the check passes.
 
-If it changes after a vote, that vote is dropped and the mod votes again. Each change adds 1 to the version. New work follows the newest version. A released mod follows it when it can, and until then lists the difference under "Exceptions to specs" in its registry file.
+If it changes after a vote, that vote no longer counts and the account votes again. Each change adds 1 to the version. New work follows the newest version. A released mod follows it when it can, and until then lists the difference under "Exceptions to specs" in its registry file.
 
 ### Votes
 
-Each registered mod can ask for one vote. A maintainer checks that the mod exists and adds its account to the `voters` team. An account with several mods still has one vote. A vote is a review on the pull request.
+Any GitHub account can vote, without an invitation. A vote is a review on the pull request, and the check counts them. One person has one vote, so vote from one account only.
 
 - **For** (approve): your mod follows the rules, and the spec's check worked. Give the game build and the other mod you tested with.
 - **Against** (request changes): name the rule that fails to prevent a collision, breaks a mod or is not needed, and say what would fix it.
 
-A review without a test result or a named rule is not a vote. Any voter except the author may dismiss it and say why. If voters cannot agree, the people behind the mods decide in the issue, and a maintainer breaks a tie.
+A review without a test result or a named rule is not a vote. A maintainer may dismiss it and say why, and may refuse votes that seem to come from one person. If voters cannot agree, the people behind the mods decide in the issue, and a maintainer breaks a tie.
 
 ## Approvals
 
 | Files | Needed to merge |
 |---|---|
 | `registry/<mod>.md`, `specs/drafts/` | The check |
-| `specs/*.md` | The check and two votes |
-| Everything else, including the skill (`SKILL.md`, `references/`) and the check itself | The check and one maintainer |
+| An enshrined spec | The check, which counts the votes and the days |
+| Everything else, including this page, the template, the skill and the check itself | The check and one maintainer |

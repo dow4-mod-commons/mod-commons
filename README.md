@@ -32,7 +32,7 @@ The agent asks once what it may do here on its own. It updates its copy at the s
 
 Your mod is registered once it has a file in [registry/](registry/). Your agent writes it from your mod's code and opens a pull request. You can also do it by hand from [the template](registry/TEMPLATE.md). A codename is fine for an unreleased mod.
 
-Registering reserves your names. To vote on specs as well, ask for it in the same pull request and link to a release or a video of the mod running. A maintainer then invites your GitHub account.
+Registering reserves your names. You do not have to register to vote. Any GitHub account can vote on a change to a spec.
 
 ## Contents
 

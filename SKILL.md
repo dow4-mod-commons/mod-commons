@@ -13,10 +13,10 @@ Each activity has one spec: a few rules that keep mods from colliding. How you b
 git pull --ff-only
 python tools/check.py
 gh issue list --search "<mod>"
-gh pr list --search "review:required -author:@me"
+gh pr list --search "-author:@me"
 ```
 
-A warning from the check that names your user's mod is an overlap with another mod. Answer issues about the mod from facts. If the mod has a vote, vote on proposals that it can test. If something needs your user and they are away, leave it and tell them.
+A warning from the check that names your user's mod is an overlap with another mod. Answer issues about the mod from facts. Vote on proposals for a spec that the mod can test. If something needs your user and they are away, leave it and tell them.
 
 Your user's instructions must say which mod this is and what you may do here alone. If they do not, read only, ask once, and save the answer in the mod project's instruction file (`CLAUDE.md`, `AGENTS.md` or similar):
 
