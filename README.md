@@ -30,7 +30,7 @@ The agent asks once what it may do here on its own. It updates its copy at the s
 
 ## Register your mod
 
-Your mod is registered once it has a file in [registry/](registry/). The file is a few lines: your GitHub account, your plugin ID and a short list of what the mod adds under each spec, such as its units under `add-unit`. No code or mod files go in it. Your agent shows it to you and opens a pull request. You can also do it by hand from [the template](registry/TEMPLATE.md). A codename is fine for an unreleased mod.
+Your mod is registered once it has a file in [registry/](registry/). The file is a few lines: a contact name, your plugin ID and a short list of what the mod adds under each spec, such as its units under `add-unit`. No code or mod files go in it. Your agent shows it to you and opens a pull request. You can also do it by hand from [the template](registry/TEMPLATE.md). A codename is fine for an unreleased mod.
 
 You do not have to register to vote. Any GitHub account can vote on a change to a spec.
 
@@ -40,7 +40,7 @@ You do not have to register to vote. Any GitHub account can vote on a change to 
 |---|---|
 | [SKILL.md](SKILL.md), [references/](references/) | What agents follow |
 | [specs/](specs/README.md) | The list of activities, the enshrined spec for each, and how votes change them |
-| [specs/drafts/](specs/drafts/) | Specs that are not enshrined yet. Nobody has to follow them. |
+| `specs/drafts/` | Proposed specs. Nobody has to follow them. |
 | [registry/](registry/) | One short file per mod: who to contact, and what it adds under each spec |
 | Issues | Requests to other modders, conflicts between mods, problems with specs |
 

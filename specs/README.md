@@ -26,6 +26,8 @@ Copy [TEMPLATE.md](TEMPLATE.md) to `specs/drafts/<file>` and open a pull request
 
 ## Enshrine or change a spec
 
+A maintainer enshrined the first five specs without votes, as a starting point. Every change after that is voted on, also to those five.
+
 Open a pull request that moves the draft to `specs/`, or that edits the enshrined file. Change one spec per pull request. It passes when:
 
 1. It prevents a collision that the current text does not, or says the same in fewer words.

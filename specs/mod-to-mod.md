@@ -1,7 +1,7 @@
 # Use or offer a feature between mods
 
-- Version: draft
-- Tested on: not tested
+- Version: 1
+- Tested on: game build 7153, with one main mod and one add-on
 
 ## Rules
 

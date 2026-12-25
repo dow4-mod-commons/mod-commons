@@ -4,7 +4,7 @@
 
 A mod is registered when `registry/<mod>.md` is on `main`.
 
-1. Ask your user for the mod's name (a codename is fine) and the GitHub account that will act for the mod.
+1. Ask your user for the mod's name (a codename is fine), the contact name to show, and the GitHub account that will act for the mod. The contact can be a name from another place, such as Discord.
 2. Copy [registry/TEMPLATE.md](../registry/TEMPLATE.md) to `registry/<mod>.md`. Fill it in as [SKILL.md](../SKILL.md#what-is-expected) shows, and keep it that short.
 3. Show your user the file. When they agree, open a [pull request](#pull-requests) titled `Register <mod>`.
 4. The mod is registered when the pull request is merged.

@@ -51,7 +51,7 @@ If `registry/<mod>.md` does not exist, the mod is not registered. Offer to regis
 ## Before you change the game
 
 1. Find the activity in [specs/README.md](specs/README.md), and read its spec with `names-and-ids` and `patching-game-methods`. Keep the rules of an enshrined spec. Keep a draft's rules where they work, and fix the draft where they do not.
-2. Find the other mods under that spec, for example `git grep -n "add-unit" -- registry`. If one of them could collide with your work, ask its contact in an issue.
+2. Find the other mods under that spec, for example `git grep -n "add-unit" -- registry`. If one of them could collide with your work, ask in an issue that names the mod.
 3. Two mods can usually patch the same method. It is a conflict when both skip the method, or both set the same value. For new work, pick another way. For released work, open a conflict issue.
 4. When a release adds or removes something on the mod's list, update `registry/<mod>.md`. Never edit another mod's file.
 
