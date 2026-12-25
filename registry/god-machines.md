@@ -1,6 +1,6 @@
 # God Machines
 
-- Contact: Mavor
+- Contact: its_me_LJC
 - Plugin IDs: `godmachines`
 
 ## What it adds
