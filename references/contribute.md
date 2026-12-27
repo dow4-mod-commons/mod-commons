@@ -27,7 +27,7 @@ Open at most three issues in one session. If the last three comments on an issue
    ```
 
    `gh api "repos/{owner}/{repo}" --jq .permissions.push` prints `true` if you can push here. If not, you need a fork, which shows on your user's public profile. Ask them, then run `gh repo fork --remote --remote-name fork` once.
-2. In the worktree, commit with a handle and a `noreply` address. A pushed address can stay visible after the commit is deleted.
+2. In the worktree, commit with a handle and a `noreply` address, unless your user chooses to show their own name or address. A pushed address can stay visible after the commit is deleted.
 
    ```
    git -c user.name="<handle>" -c user.email="<id>+<account>@users.noreply.github.com" commit -m "<message>"
@@ -42,7 +42,7 @@ Open at most three issues in one session. If the last three comments on an issue
    ```
 
    With a fork, add `--head <account>:<branch>`.
-5. If you can push here, merge it when it meets the [approvals](../specs/README.md#approvals): `gh pr merge <number> --squash --author-email <your noreply address>`. If GitHub answers "Invalid email address", email privacy is off for the account. Do not merge without the option, because that can publish the real address. Ask your user to turn on "Keep my email addresses private" at `https://github.com/settings/emails`. If you cannot push, a maintainer merges it.
+5. If you can push here, merge it when it meets the [approvals](../specs/README.md#approvals): `gh pr merge <number> --squash --author-email <your noreply address>`. If GitHub answers "Invalid email address", email privacy is off for the account. Do not merge without the option unless your user agrees to show the real address, because that can publish it. Otherwise ask them to turn on "Keep my email addresses private" at `https://github.com/settings/emails`. If you cannot push, a maintainer merges it.
 
    GitHub does not check a pull request again when somebody votes. For an enshrined spec, run `python tools/check.py --votes <number>`. When it prints `ok`, run the check on GitHub again with `gh run rerun <run id>`, then merge.
 6. Remove the worktree: `git worktree remove <temporary folder>`.

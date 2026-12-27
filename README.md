@@ -45,11 +45,11 @@ You do not have to register to vote. Any GitHub account can vote on a change to 
 | [registry/](registry/) | One short file per mod: who to contact, and what it adds under each spec |
 | Issues | Requests to other modders, conflicts between mods, problems with specs |
 
-Every pull request runs [tools/check.py](tools/check.py). It fails when two mods have the same plugin ID, when a mod lists something under no spec, when an activity has two specs, or when a file or commit contains a private address, a token or a path with a user name.
+Every pull request runs [tools/check.py](tools/check.py). It fails when two mods have the same plugin ID, when a mod lists something under no spec, when an activity has two specs, or when a file contains a private address, a token or a path with a user name. A real address on a commit is only a warning.
 
 ## Content rules
 
 - No game files, extracted assets or decompiled code. Names of classes, methods and IDs are fine.
-- Handles only. No real names, private email addresses or details about another person.
+- Your own real name, and the address on your commits, are your choice. No private email addresses in files, and no details about another person.
 - Tools and mods stay in their own repos. Link to them here.
 - Everything here is under the [MIT license](LICENSE), so any mod can reuse it.

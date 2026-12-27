@@ -103,7 +103,7 @@ def specs(folder):
 
 def commits(span):
     log = subprocess.run(["git", "log", "--format=%h %ae %ce", span], cwd=ROOT, capture_output=True, text=True, check=True)
-    return [f"commit {h}: use a GitHub noreply address" for h, *mails in map(str.split, log.stdout.splitlines())
+    return [f"commit {h}: shows a real email address, fine if its author chose that" for h, *mails in map(str.split, log.stdout.splitlines())
             if len(mails) != 2 or not all(SAFE_EMAIL.search(m) for m in mails)]
 
 
@@ -138,7 +138,7 @@ def votes(number):
 def main(args):
     errors, warnings = [], []
     if args[:1] == ["--commits"]:
-        errors += commits(args[1])
+        warnings += commits(args[1])
         args = args[2:]
     if args[:1] == ["--votes"]:
         errors += votes(args[1])
